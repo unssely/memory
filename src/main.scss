@@ -1,7 +1,8 @@
-$bg-color: red;
+$bg-color: rgb(61, 36, 36);
 $w: 100px;
 
 @mixin main-font {
+    @include set-color-text();
     color: aqua;
     font-size: 20px;
     line-height: 28px;
@@ -14,8 +15,18 @@ $w: 100px;
     padding-right: $value;
 }
 
+@mixin set-color-text {
+    @if(lightness($bg-color) < 30%){
+        color: white;
+    }
+    @else {
+        color:black;
+    }
+}
+
 body {
     background-color: $bg-color;
+    @include set-color-text();
 }
 
 .block {
@@ -44,4 +55,42 @@ body {
     p {
         @include main-font;
         @include paddings(20px, green );
+    }
+
+
+    @for $i from 1 to 5 {
+        .item-#{$i}{
+            width:90%;
+            height: 50px;
+            background-color:adjust-color(rgb(1, 1, 48), $lightness: 100% / $i);
+        }
+    }
+
+    /*--------------вёрстка меню по вем-------------*/
+    .menu {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: row;
+        list-style: none;
+        gap: 20px;
+        &__item  {
+            color: white;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.4s;
+            &:hover{
+                color: aqua;
+            }
+            &--active {
+                font-weight: bold;
+                color: pink;
+            }
+            @media(max-width: 900px){
+                font-size: none;
+            }
+        }
+        @media(max-width: 768px){
+            display: none;
+        }
     }
